@@ -8,7 +8,6 @@
 
     <ui:define name="conteudo">
 
-        <!-- 🔍 Barra de pesquisa -->
         <h:form id="formPesquisa" style="display:flex; justify-content:center; margin:30px 0;">
             <p:inputText value="#{lojaBean.termoPesquisa}"
                          placeholder="Pesquisar livros..."
@@ -21,7 +20,6 @@
 
         <p:messages id="msgs" closable="true" style="margin-bottom:20px;" />
 
-        <!-- 🔎 Resultados da pesquisa -->
         <h:panelGroup id="livrosPainel">
             <ui:fragment rendered="#{lojaBean.pesquisou}">
                 <ui:fragment rendered="#{not empty lojaBean.resultadosPesquisa}">
@@ -51,7 +49,6 @@
         </h:panelGroup>
 <br/>
 <br/>
-        <!-- 🏷️ Categorias -->
         <div style="margin-top:50px; text-align:left;">
             <h3 style="font-size:1.6em; color:#3949AB; margin-bottom:20px;">Navegue por Categoria</h3>
             <p:carousel value="#{lojaBean.categorias}" var="cat" numVisible="5" circular="true" autoplayInterval="0">
@@ -64,7 +61,6 @@
         </div>
 <br/>
 <br/>
-        <!-- 🌟 Livros em destaque -->
         <h:form>
             <div style="margin-top:60px;">
                 <h3 style="font-size:1.6em; color:#3949AB; text-align:left; margin-bottom:25px;">
@@ -97,7 +93,6 @@
                 </p:carousel>
             </div>
         </h:form>
-
     </ui:define>
 </ui:composition>
 

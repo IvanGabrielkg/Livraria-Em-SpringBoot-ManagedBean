@@ -19,10 +19,8 @@ public class Livro implements Serializable {
     private int paginas;
     private String descricao;
 
-    // 🔸 Construtor padrão (necessário para o JSF)
     public Livro() {}
 
-    // 🔸 Construtor simples (para preencher rápido no init)
     public Livro(String nome, String autor, double preco, String imagem, String descricao, String genero) {
         this.nome = nome;
         this.autor = autor;
@@ -32,7 +30,6 @@ public class Livro implements Serializable {
         this.genero = genero;
     }
 
-    // 🔸 Construtor completo (caso queira dados detalhados)
     public Livro(String nome, String autor, double preco, String imagem,
                  String genero, int anoPublicacao, String editora, int paginas, String descricao) {
         this.nome = nome;
@@ -46,7 +43,6 @@ public class Livro implements Serializable {
         this.descricao = descricao;
     }
 
-    // ✅ Getters e Setters
     public String getNome() { return nome; }
     public void setNome(String nome) { this.nome = nome; }
 
@@ -74,7 +70,6 @@ public class Livro implements Serializable {
     public String getDescricao() { return descricao; }
     public void setDescricao(String descricao) { this.descricao = descricao; }
 
-    // ✅ equals e hashCode (importante para evitar duplicações em listas)
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -89,7 +84,6 @@ public class Livro implements Serializable {
         return Objects.hash(nome, autor);
     }
 
-    // ✅ toString para depuração
     @Override
     public String toString() {
         return "Livro{" +

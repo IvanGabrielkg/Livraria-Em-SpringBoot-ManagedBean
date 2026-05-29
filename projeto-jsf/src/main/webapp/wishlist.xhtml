@@ -12,7 +12,6 @@
 
             <p:messages autoUpdate="true" closable="true" />
 
-            <!-- Caso a lista esteja vazia -->
             <h:panelGroup rendered="#{empty lojaBean.wishlist}">
                 <h3 style="text-align:center; color:gray; margin-top: 40px;">
                     Sua lista de desejos está vazia...
@@ -25,7 +24,6 @@
                 </div>
             </h:panelGroup>
 
-            <!-- Caso haja livros na wishlist -->
             <h:panelGroup rendered="#{not empty lojaBean.wishlist}">
                 <p:dataTable value="#{lojaBean.wishlist}" var="livro" style="margin-top:20px;">
                     <p:column headerText="Capa">

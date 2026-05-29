@@ -5,12 +5,12 @@
 	xmlns:ui="http://java.sun.com/jsf/facelets">
 <h:head>
 	<title><ui:insert name="titulo">Livraria Online</ui:insert></title>
-	<!-- PrimeIcons -->
+
 	<h:outputStylesheet name="primeicons/primeicons.css"
 		library="primefaces" />
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 		<link rel="icon" type="image/png" href="https://m.media-amazon.com/images/S/amzn-author-media-prod/c05t6e5ib0i6np0ptj9dj3fuv.jpg" />
-	<!-- CSS Global -->
+
 	<h:outputStylesheet>
     body {
         font-family: 'Segoe UI', sans-serif;
@@ -163,13 +163,11 @@
 	
 </h:head>
 
-
 <h:body>
     <h:form>
         <p:growl id="messages" showDetail="true" life="3000" />
     </h:form>
 
-    <!-- Topbar -->
 <div class="topbar">
     <div class="logo-container">
         <img src="https://m.media-amazon.com/images/S/amzn-author-media-prod/c05t6e5ib0i6np0ptj9dj3fuv.jpg"
@@ -208,8 +206,6 @@
     </div>
 </div>
 
-
-    <!-- Sidebar -->
     <p:sidebar widgetVar="menuLateral" position="right" style="width:280px;">
         <div class="menu-header">
             <i class="pi pi-user"></i>
@@ -256,7 +252,6 @@
         </div>
     </p:sidebar>
 
-    <!-- Conteúdo variável -->
     <div class="content">
         <ui:insert name="conteudo">
             <h2>Bem-vindo à Book Store</h2>
@@ -264,21 +259,16 @@
         </ui:insert>
     </div>
 
-    <!-- Rodapé -->
     <div class="footer-nav" 
      style="display:flex; justify-content:space-between; align-items:center; 
             padding:15px 30px; background:#3949AB; color:white;">
     
-    <!-- Texto do rodapé -->
     <span>© 2025 Livraria Online — Todos os direitos reservados.</span>
     
-    <!-- Link do GitHub com ícone info -->
     <h:outputLink value="https://github.com/IvanGabrielkg/Livraria-ManagedBean-JSF" target="_blank" 
                   style="text-decoration:none; color:white; font-size:1.5em;">
         <i class="pi pi-info"></i>
     </h:outputLink>
 </div>
-
-
 </h:body>
 </html>

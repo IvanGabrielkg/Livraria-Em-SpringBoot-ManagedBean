@@ -13,7 +13,6 @@
 
             <p:messages autoUpdate="true" closable="true" />
 
-            <!-- Caso o carrinho esteja vazio -->
             <h:panelGroup rendered="#{empty lojaBean.carrinho}">
                 <h3 style="text-align:center; color:gray; margin-top: 40px;">
                     Seu carrinho está vazio...
@@ -26,7 +25,6 @@
                 </div>
             </h:panelGroup>
 
-            <!-- Caso tenha itens -->
             <h:panelGroup rendered="#{not empty lojaBean.carrinho}">
                 <p:dataTable value="#{lojaBean.carrinho}" var="livro" style="margin-top:20px;">
                     <p:column headerText="Capa" style="text-align:center;">
@@ -81,8 +79,6 @@
             </h:panelGroup>
         </h:form>
 
-        <!-- Pop-up fora do form -->
-        <!-- Pop-up -->
 <p:dialog header="Compra Concluída"
           widgetVar="compraDialog"
           modal="true"

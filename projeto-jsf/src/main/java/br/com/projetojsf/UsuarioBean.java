@@ -34,13 +34,11 @@ public class UsuarioBean implements Serializable {
 
     public String getToken() { return token; }
     public void setToken(String token) { this.token = token; }
-
+    
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
 
-    // Propriedade utilizada no template: #{usuarioBean.logado}
     public boolean isLogado() {
-        // Preferível checar token (mais confiável que nome)
         return token != null && !token.isEmpty();
     }
 
@@ -68,10 +66,8 @@ public class UsuarioBean implements Serializable {
                     TokenResponse resp = gson.fromJson(reader, TokenResponse.class);
                     this.token = resp.getToken();
                     usuario.setToken(this.token);
-                    // Preenche nome/email a partir do token (se não vier no response)
                     hydrateUserFromToken();
                 }
-                // Limpa a senha por segurança
                 usuario.setSenha(null);
                 return "loja.xhtml?faces-redirect=true";
             } else {
@@ -149,7 +145,7 @@ public class UsuarioBean implements Serializable {
         return v == null ? "" : v;
     }
 
-    // Decodifica JWT para extrair 'sub' (email) e opcionalmente 'name'
+
     private void hydrateUserFromToken() {
         if (token == null) return;
         try {
@@ -157,30 +153,25 @@ public class UsuarioBean implements Serializable {
             if (parts.length < 2) return;
             String payloadJson = new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
 
-            // Extrai email (sub)
             String email = extractJsonValue(payloadJson, "sub");
             if (email != null && (usuario.getEmail() == null || usuario.getEmail().isEmpty())) {
                 usuario.setEmail(email);
             }
 
-            // Se você incluir "name" como claim no backend
             String name = extractJsonValue(payloadJson, "name");
             if (name != null && (usuario.getNome() == null || usuario.getNome().isEmpty())) {
                 usuario.setNome(name);
             }
 
-            // fallback: se não houver nome, usa o email para exibir algo
             if ((usuario.getNome() == null || usuario.getNome().isEmpty()) && usuario.getEmail() != null) {
                 usuario.setNome(usuario.getEmail());
             }
 
         } catch (Exception e) {
-            // falha silenciosa para não quebrar o login
             e.printStackTrace();
         }
     }
 
-    // Método simples (não robusto) para pegar valor de uma chave do JSON sem libs
     private String extractJsonValue(String json, String key) {
         String pattern = "\"" + key + "\":\"";
         int idx = json.indexOf(pattern);
@@ -191,7 +182,6 @@ public class UsuarioBean implements Serializable {
         return null;
     }
 
-    // Classe para desserializar resposta do login
     public static class TokenResponse {
         private String token;
         public String getToken() { return token; }

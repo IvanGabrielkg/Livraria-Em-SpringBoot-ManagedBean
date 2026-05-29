@@ -27,7 +27,6 @@ public class LoginBean implements Serializable {
 
     public String login() {
         try {
-            // Endpoint da sua API Spring Boot (ajuste se a porta for diferente)
             URL url = new URL("http://localhost:8080/auth/login");
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 
@@ -35,17 +34,14 @@ public class LoginBean implements Serializable {
             conn.setRequestProperty("Content-Type", "application/json");
             conn.setDoOutput(true);
 
-            // Cria o JSON da requisição
             JSONObject json = new JSONObject();
             json.put("email", email);
             json.put("password", senha);
 
-            // Envia os dados
             try (OutputStreamWriter writer = new OutputStreamWriter(conn.getOutputStream())) {
                 writer.write(json.toString());
             }
 
-            // Lê a resposta da API
             int responseCode = conn.getResponseCode();
             if (responseCode == HttpURLConnection.HTTP_OK) {
                 BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
@@ -56,7 +52,6 @@ public class LoginBean implements Serializable {
                 }
                 reader.close();
 
-                // Converte resposta para JSON
                 JSONObject resposta = new JSONObject(response.toString());
                 token = resposta.optString("token", null);
 
@@ -83,7 +78,6 @@ public class LoginBean implements Serializable {
         FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(severity, summary, detail));
     }
 
-    // Getters e Setters
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
 

@@ -7,7 +7,7 @@
 	<ui:define name="conteudo">
 		<h:form style="display:flex; justify-content:center; padding:50px; background-color:#f9f9f9;">
 			<div style="display: flex; gap: 40px; background: white; border-radius: 15px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); padding: 40px; width: 85%;">
-				<!-- 📘 Capa do livro -->
+
 				<div style="flex: 1; text-align: center;">
 					<h:graphicImage value="#{lojaBean.livroSelecionado.imagem}"
 						alt="Capa do Livro"
@@ -15,12 +15,12 @@
 					<h:outputText value="#{lojaBean.livroSelecionado.autor}"
 						style="display:block; margin-top:15px; font-weight:bold; color:#555;" />
 				</div>
-				<!-- 📖 Detalhes -->
+
 				<div style="flex: 2; display: flex; flex-direction: column;">
 					<h2 style="font-size: 2.3em; color: #2c2c2c; margin-bottom: 10px;">#{lojaBean.livroSelecionado.nome}</h2>
 					<h3 style="font-size: 1.3em; color: #616161; margin-bottom: 25px;">por
 						#{lojaBean.livroSelecionado.autor}</h3>
-					<!-- ⭐ Sinopse -->
+
 					<p
 						style="font-size: 1.1em; color: #444; line-height: 1.8; text-align: justify; margin-bottom: 30px;">
 						Em <b>#{lojaBean.livroSelecionado.nome}</b>, o autor <b>#{lojaBean.livroSelecionado.autor}</b>
@@ -30,7 +30,7 @@
 						para leitores que buscam inspiração e histórias que ficam na
 						memória.
 					</p>
-					<!-- 📚 Detalhes técnicos -->
+
 					<h4 style="color: #3949AB; font-size: 1.2em; margin-bottom: 10px;">Detalhes
 						do Livro</h4>
 					<ul
@@ -41,14 +41,14 @@
 						<li><b>Páginas:</b> 328</li>
 						<li><b>Idioma:</b> Português</li>
 					</ul>
-					<!-- 💲 Preço -->
+
 					<h3 style="font-size: 1.8em; color: #2E7D32; margin-top: 25px;">
 						R$
 						<h:outputText value="#{lojaBean.livroSelecionado.preco}">
 						
 						</h:outputText>
 					</h3>
-					<!-- 🛒 Botões -->
+
 					<p:messages id="msgs" autoUpdate="true" showDetail="true" closable="true" />
                     
 					<div style="margin-top: 25px;">
@@ -65,7 +65,7 @@
 							onclick="window.history.back(); return false;"
 							style="margin-left:15px; background-color:#E0E0E0; color:#333; border:none; font-size:1.1em; padding:12px 25px; border-radius:8px;" />
 					</div>
-					<!-- 💬 Avaliações -->
+
 					<div style="margin-top: 40px; border-top: 1px solid #ddd; padding-top: 20px;">
 						<h4 style="color: #3949AB; font-size: 1.2em;">Avaliações dos
 							Leitores</h4>

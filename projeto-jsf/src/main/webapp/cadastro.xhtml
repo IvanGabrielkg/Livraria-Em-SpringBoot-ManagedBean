@@ -12,7 +12,6 @@
             <br />
             <p:messages id="msgs" showDetail="true" autoUpdate="true" />
 
-            <!-- Campos do cadastro -->
             <p:inputText value="#{usuarioBean.usuario.nome}" placeholder="Nome"
                          required="true" style="width:100%;" />
             <br /><br />
@@ -28,7 +27,6 @@
             required="true" feedback="true" style="width:100%;" />
           <br /><br />
 
-            <!-- botão de cadastro -->
             <p:commandButton value="Cadastrar" icon="pi pi-user-plus"
                              action="#{usuarioBean.cadastrar}" update="msgs"
                              style="width:100%; background-color:#3949AB; border:none;" />

@@ -138,12 +138,10 @@ public class LivroBean implements Serializable {
     }
 
 
-    // Getters e setters
     public List<Livro> getLivros() { return livros; }
     public Livro getLivroSelecionado() { return livroSelecionado; }
     public void setLivroSelecionado(Livro livroSelecionado) { this.livroSelecionado = livroSelecionado; }
 
-    // Finalizar compra com popup
     public void finalizarCompra() {
         if (livroSelecionado == null) {
             FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_WARN, 
@@ -152,16 +150,13 @@ public class LivroBean implements Serializable {
             return;
         }
 
-        // Simula o salvamento no "banco"
         System.out.println("Compra salva no sistema: " + livroSelecionado.getNome());
 
-        // Mostra popup de sucesso
         FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_INFO, 
             "Compra concluída!", 
             "Você comprou o livro \"" + livroSelecionado.getNome() + "\" com sucesso!");
         FacesContext.getCurrentInstance().addMessage(null, msg);
 
-        // (Opcional) "limpar" a seleção após compra
         livroSelecionado = null;
     }
 }
